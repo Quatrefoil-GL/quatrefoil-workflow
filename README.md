@@ -10,9 +10,9 @@ Demo http://r.tiye.me/Quatrefoil-GL/quatrefoil-workflow/
 PR 的 COS/CDN 目录按编号/run/attempt 隔离，Vite base 与上传 prefix 同源；生产
 `Quatrefoil-GL/quatrefoil-workflow/` 前缀与原 web-assets rsync 路径不变。
 上传按事件/分支排队，job/上传分别限制为 15/10 分钟，现有类型门禁保留。
-### Calcit 0.47.1 使用说明
+### Calcit 0.49.0 使用说明
 
-使用正式 Calcit 与 `@calcit/procs` 0.47.1、Quatrefoil 0.3.11、Quaternion 0.2.29、Pointed Prompt 0.0.35 及 JS FFI 0.2.26，重新安装依赖并生成 JS。
+使用正式 Calcit 与 `@calcit/procs` 0.49.0、Quatrefoil 0.3.11、Quaternion 0.2.29、Pointed Prompt 0.0.35 及 JS FFI 0.2.26，重新安装依赖并生成 JS。
 226 个定义和 13 个模板公开定义的严格检查、`legacy-migration`（0 命中）及构建通过；项目没有附带测试，本轮尚未复验浏览器交互。
 `app.main/dispatch!` 直接接收 `app.updater/SceneOp`，`app.main/reload!` 使用 `js-present? build-errors` 检查 JS 构建错误边界。
 示例点击通过 `DemoOp` 发送 `:demo` 或 `:canvas`，第二个参数是 `&unit`。
