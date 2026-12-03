@@ -10,9 +10,9 @@ Demo http://r.tiye.me/Quatrefoil-GL/quatrefoil-workflow/
 PR 的 COS/CDN 目录按编号/run/attempt 隔离，Vite base 与上传 prefix 同源；生产
 `Quatrefoil-GL/quatrefoil-workflow/` 前缀与原 web-assets rsync 路径不变。
 上传按事件/分支排队，job/上传分别限制为 15/10 分钟，现有类型门禁保留。
-### Calcit 0.53.0 使用说明
+### Calcit 0.58.2 使用说明
 
-使用 Calcit 和 `@calcit/procs` 0.53.0、Quatrefoil 0.3.13、Quaternion 0.2.32、Pointed Prompt 0.0.38 及 JS FFI 0.2.31，重新安装依赖并构建。模板原场景和状态合同保持；浏览器点击回调、移动设备和 VR 仍需进一步验收。
+使用 Calcit 和 `@calcit/procs` 0.58.2、Quatrefoil 0.3.13、Quaternion 0.2.32、Pointed Prompt 0.0.38 及 JS FFI 0.2.31，重新安装依赖并构建。模板原场景和状态合同保持；浏览器点击回调、移动设备和 VR 仍需进一步验收。
 
 ### Calcit 0.49.0 使用说明
 
