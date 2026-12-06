@@ -89,7 +89,7 @@
           :schema $ quote $ Fn app.updater/SceneOp Payload (-> Unit) (:generics Payload) (:features :state)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
-            when dev? (load-console-formatter!) (println "|Run in dev mode")
+            when dev? (calcit.js/load-console-formatter!) (println "|Run in dev mode")
             set-perspective-camera! $ {} (:fov 45)
               :aspect $ / (viewport-width) (viewport-height)
               :near 0.1
@@ -103,7 +103,7 @@
               init-renderer! canvas-el $ {} $ :background 0x110022
             render-app!
             add-watch! *store :changes $ fn (store prev) (render-app!)
-            set! js/window.onkeydown handle-key-event
+            calcit.js/set! js/window.onkeydown handle-key-event
             render-control!
             handle-control-events
             println "|App started!"
@@ -116,7 +116,7 @@
               do (hud! |ok~ |) (clear-cache!) (clear-control-loop!) (handle-control-events) (remove-watch! *store :changes)
                 add-watch! *store :changes $ fn (store prev) (render-app!)
                 render-app!
-                set! js/window.onkeydown handle-key-event
+                calcit.js/set! js/window.onkeydown handle-key-event
                 println "|Code updated."
             , &unit
           :examples $ []
