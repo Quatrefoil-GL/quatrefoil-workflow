@@ -19,7 +19,7 @@
               ; point-light $ {} (:color 0xffffff) (:intensity 2) (:distance 200)
                 :position $ [] 0 60 0
           :examples $ []
-          :schema $ quote $ Fn (-> quatrefoil.schema/Component) (:features :js-ffi)
+          :schema $ quote $ Fn (-> quatrefoil.schema/Component) (:features :io :js-ffi :state)
         'comp-demo $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp comp-demo ()
             group ({})
@@ -27,20 +27,12 @@
                 :position $ [] -40 0 0
                 :material $ {} (:kind :mesh-lambert) (:color 0x808080) (:opacity 0.6)
                 :event $ {} $ :click
-                  fn (_event d!)
-                    hint-fn $ Fn JsObject
-                      Fn app.updater/DemoOp Unit $ -> Unit
-                      -> Unit
-                    d! (app.updater/DemoOp :demo) &unit
+                  quatrefoil.schema/EventHandler :click $ fn (_event d!) (d! :demo nil)
               sphere $ {} (:radius 8)
                 :position $ [] 10 0 0
                 :material $ {} (:kind :mesh-lambert) (:opacity 0.6) (:color 0x9050c0)
                 :event $ {} $ :click
-                  fn (_event d!)
-                    hint-fn $ Fn JsObject
-                      Fn app.updater/DemoOp Unit $ -> Unit
-                      -> Unit
-                    d! (app.updater/DemoOp :canvas) &unit
+                  quatrefoil.schema/EventHandler :click $ fn (_event d!) (d! :canvas nil)
               group ({})
                 text $ {} (:text |Quatrefoil) (:size 4) (:depth 2)
                   :position $ [] -30 0 20
@@ -49,15 +41,11 @@
                 :position $ [] -10 20 0
                 :material $ {} (:kind :mesh-basic) (:color 0xffff55) (:opacity 0.8) (:transparent true)
                 :event $ {} $ :click
-                  fn (_event d!)
-                    hint-fn $ Fn JsObject
-                      Fn app.updater/DemoOp Unit $ -> Unit
-                      -> Unit
-                    d! (app.updater/DemoOp :canvas) &unit
+                  quatrefoil.schema/EventHandler :click $ fn (_event d!) (d! :canvas nil)
               point-light $ {} (:color 0xffff55) (:intensity 10) (:distance 200)
                 :position $ [] -10 20 0
           :examples $ []
-          :schema $ quote $ Fn (-> quatrefoil.schema/Component) (:features :js-ffi)
+          :schema $ quote $ Fn (-> quatrefoil.schema/Component) (:features :io :js-ffi :state)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.comp.container
           :require
@@ -86,7 +74,7 @@
             reset! *store $ updater @*store op payload
             , &unit
           :examples $ []
-          :schema $ quote $ Fn app.updater/SceneOp Payload (-> Unit) (:generics Payload) (:features :state)
+          :schema $ quote $ Fn quatrefoil.schema/DispatchTarget (JsNullish quatrefoil.schema/StateValue) (-> Unit) (:features :io :js-ffi :state)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
             when dev? (calcit.js/load-console-formatter!) (println "|Run in dev mode")
@@ -95,12 +83,12 @@
               :near 0.1
               :far 1000
               :position $ [] 0 0 100
-            inject-tree-methods
+            (js-cast inject_tree_methods (Fn (-> Unit)))
             let
-                canvas-el $
-                  query-selector |canvas
-                  , .unwrap
-              init-renderer! canvas-el $ {} $ :background 0x110022
+                canvas-el $ js/document.querySelector |canvas
+              if (js-present? canvas-el)
+                init-renderer! canvas-el $ {} $ :background 0x110022
+                raise "|Missing canvas element"
             render-app!
             add-watch! *store :changes $ fn (store prev) (render-app!)
             calcit.js/set! js/window.onkeydown handle-key-event
@@ -112,8 +100,18 @@
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (js-present? build-errors) (hud! |error build-errors)
-              do (hud! |ok~ |) (clear-cache!) (clear-control-loop!) (handle-control-events) (remove-watch! *store :changes)
+            if (js-present? build-errors)
+              let
+                  show-err! $ js-cast hud! $ Fn String JsObject (-> Unit) (:features :io :js-ffi)
+                show-err! |error build-errors
+              do
+                let
+                    show-ok! $ js-cast hud! $ Fn String String (-> Unit) (:features :io :js-ffi)
+                  show-ok! |ok~ |
+                clear-cache!
+                clear-control-loop!
+                handle-control-events
+                remove-watch! *store :changes
                 add-watch! *store :changes $ fn (store prev) (render-app!)
                 render-app!
                 calcit.js/set! js/window.onkeydown handle-key-event
@@ -125,11 +123,10 @@
           :code $ quote $ defn render-app! () (; println "|Render app:")
             render-canvas! (comp-container) dispatch!
           :examples $ []
-          :schema $ quote $ Fn (-> Unit) (:features :io :state)
+          :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.main
           :require
-            |@quatrefoil/utils :refer $ inject-tree-methods
             quatrefoil.core :refer $ render-canvas! *global-tree clear-cache! init-renderer! handle-key-event handle-control-events
             app.comp.container :refer $ comp-container
             |three :as THREE
@@ -140,44 +137,45 @@
             quatrefoil.dsl.object3d-dom :refer $ set-perspective-camera!
             js-ffi.browser :refer $ viewport-width viewport-height query-selector
             app.updater :refer $ updater
+            |@quatrefoil/utils :refer $ inject_tree_methods
     'app.updater $ %{} 'FileEntry
       :defs $ {}
-        'DemoOp $ %{} 'CodeEntry
-          :doc "|The demo click examples send operations without application data."
-          :code $ quote $ defenum DemoOp (:demo) (:canvas)
-          :examples $ []
-          :schema $ quote EnumDef
-        'SceneOp $ %{} 'CodeEntry
-          :doc "|Typed demo operations, existing Tag operations, or a direct cursor."
-          :code $ quote $ defunion SceneOp DemoOp Tag (List Tag)
-          :examples $ []
-          :schema $ quote UnionDef
         'Store $ %{} 'CodeEntry
           :doc "|The template's store owns one extensible Quatrefoil state tree."
-          :code $ quote $ defstruct Store
-            :states $ Map Tag Dynamic
+          :code $ quote $ defstruct Store (:states quatrefoil.schema/StateMap)
           :examples $ []
           :schema $ quote StructDef
         'update-store-states $ %{} 'CodeEntry
           :doc "|Adapt the Quatrefoil state pair to the template's Store."
           :code $ quote $ defn update-store-states (store pair)
-            decode-map-as
-              update-states
-                {} $ :states $ :states store
-                , pair
-              , Store
+            let
+                updated $ update-states
+                  {} $ :states $ :states store
+                  , pair
+                next-states $ match (get updated :states)
+                  (:some raw)
+                    if (js-present? raw)
+                      match raw
+                        (Map m) m
+                        _ $ {}
+                      {}
+                  (:none) ({})
+              assoc store :states next-states
           :examples $ []
-          :schema $ quote $ Fn Store Pair (-> Store) (:generics Pair)
+          :schema $ quote $ Fn Store (JsNullish quatrefoil.schema/StateValue) (-> Store) (:features :js-ffi)
         'updater $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn updater (store op payload)
             match op
-              (DemoOp _) store
               (Tag tag)
                 if (= tag :states) (update-store-states store payload) store
               (List cursor)
-                update-store-states store $ [] cursor payload
+                let
+                    cursor-val $ assert-type cursor $ JsNullish quatrefoil.schema/StateValue
+                    pair $ assert-type ([] cursor-val payload)
+                      List $ JsNullish quatrefoil.schema/StateValue
+                  update-store-states store pair
           :examples $ []
-          :schema $ quote $ Fn Store SceneOp Payload (-> Store) (:generics Payload)
+          :schema $ quote $ Fn Store quatrefoil.schema/DispatchTarget (JsNullish quatrefoil.schema/StateValue) (-> Store) (:features :js-ffi)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.updater
           :require $ quatrefoil.cursor :refer $ update-states
