@@ -10,6 +10,10 @@ Demo http://r.tiye.me/Quatrefoil-GL/quatrefoil-workflow/
 PR 的 COS/CDN 目录按编号/run/attempt 隔离，Vite base 与上传 prefix 同源；生产
 `Quatrefoil-GL/quatrefoil-workflow/` 前缀与原 web-assets rsync 路径不变。
 上传按事件/分支排队，job/上传分别限制为 15/10 分钟，现有类型门禁保留。
+### Calcit 0.63.0 使用说明
+
+使用 Calcit 和 `@calcit/procs` 0.63.0、Quatrefoil 0.3.20、Quaternion 0.2.43、Pointed Prompt 0.0.48 及 JS FFI 0.2.47，重新安装依赖并构建。移除已退役的 `add-watch!` / `remove-watch!`，改为在 `app.main/dispatch!` 更新 `*store` 后显式调用 `render-app!`。
+
 ### Calcit 0.62.0 使用说明
 
 使用 Calcit 和 `@calcit/procs` 0.62.0、Quatrefoil 0.3.18、Quaternion 0.2.41、Pointed Prompt 0.0.46 及 JS FFI 0.2.45，重新安装依赖并构建。点击事件改用 `quatrefoil.schema/EventHandler :click`，状态树与派发入口对齐 `quatrefoil.schema/StateMap` 与 `DispatchTarget`。
