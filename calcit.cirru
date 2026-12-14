@@ -72,6 +72,7 @@
         'dispatch! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dispatch! (op payload)
             reset! *store $ updater @*store op payload
+            render-app!
             , &unit
           :examples $ []
           :schema $ quote $ Fn quatrefoil.schema/DispatchTarget (JsNullish quatrefoil.schema/StateValue) (-> Unit) (:features :io :js-ffi :state)
@@ -90,7 +91,6 @@
                 init-renderer! canvas-el $ {} $ :background 0x110022
                 raise "|Missing canvas element"
             render-app!
-            add-watch! *store :changes $ fn (store prev) (render-app!)
             calcit.js/set! js/window.onkeydown handle-key-event
             render-control!
             handle-control-events
@@ -111,8 +111,6 @@
                 clear-cache!
                 clear-control-loop!
                 handle-control-events
-                remove-watch! *store :changes
-                add-watch! *store :changes $ fn (store prev) (render-app!)
                 render-app!
                 calcit.js/set! js/window.onkeydown handle-key-event
                 println "|Code updated."
