@@ -3,14 +3,12 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |touch-control/ |pointed-prompt/ |quatrefoil/ |quaternion/ |js-ffi/
-      :type-slots $ {}
   :files $ {}
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container ()
             scene ({}) (comp-demo)
               ambient-light $ {} (:color 0x666666) (:intensity 8)
@@ -18,9 +16,8 @@
                 :position $ [] 20 40 50
               ; point-light $ {} (:color 0xffffff) (:intensity 2) (:distance 200)
                 :position $ [] 0 60 0
-          :examples $ []
           :schema $ quote $ Fn (-> quatrefoil.schema/Component) (:features :io :js-ffi :state)
-        'comp-demo $ %{} 'CodeEntry (:doc |)
+        'comp-demo $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-demo ()
             group ({})
               box $ {} (:width 16) (:height 4) (:depth 6)
@@ -44,39 +41,34 @@
                   quatrefoil.schema/EventHandler :click $ fn (_event d!) (d! :canvas nil)
               point-light $ {} (:color 0xffff55) (:intensity 10) (:distance 200)
                 :position $ [] -10 20 0
-          :examples $ []
           :schema $ quote $ Fn (-> quatrefoil.schema/Component) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require
-            quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text
-            quatrefoil.core :refer $ defcomp
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require
+          quatrefoil.alias :refer $ group box sphere point-light ambient-light perspective-camera scene text
+          quatrefoil.core :refer $ defcomp
     'app.config $ %{} 'FileEntry
       :defs $ {} $ 'dev?
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ def dev?
             = |dev $
               get-env |mode
               , .unwrap-or |release
-          :examples $ []
           :schema $ quote Bool
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.config
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.config
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        '*store $ %{} 'CodeEntry (:doc |)
+        '*store $ %{} 'CodeEntry
           :code $ quote $ defref *store
             app.updater/Store :states $ {} $ :cursor ([])
-          :examples $ []
           :schema $ quote $ Ref app.updater/Store
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (op payload)
             reset! *store $ updater @*store op payload
             render-app!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn quatrefoil.schema/DispatchTarget (JsNullish quatrefoil.schema/StateValue) (-> Unit) (:features :io :js-ffi :state)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             when dev? (calcit.js/load-console-formatter!) (println "|Run in dev mode")
             set-perspective-camera! $ {} (:fov 45)
@@ -96,9 +88,8 @@
             handle-control-events
             println "|App started!"
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             if (js-present? build-errors)
               let
@@ -115,33 +106,29 @@
                 calcit.js/set! js/window.onkeydown handle-key-event
                 println "|Code updated."
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! () (; println "|Render app:")
             render-canvas! (comp-container) dispatch!
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            quatrefoil.core :refer $ render-canvas! *global-tree clear-cache! init-renderer! handle-key-event handle-control-events
-            app.comp.container :refer $ comp-container
-            |three :as THREE
-            touch-control.core :refer $ render-control! start-control-loop! clear-control-loop!
-            |bottom-tip :default hud!
-            |./calcit.build-errors :default build-errors
-            app.config :refer $ dev?
-            quatrefoil.dsl.object3d-dom :refer $ set-perspective-camera!
-            js-ffi.browser :refer $ viewport-width viewport-height query-selector
-            app.updater :refer $ updater
-            |@quatrefoil/utils :refer $ inject_tree_methods
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          quatrefoil.core :refer $ render-canvas! *global-tree clear-cache! init-renderer! handle-key-event handle-control-events
+          app.comp.container :refer $ comp-container
+          |three :as THREE
+          touch-control.core :refer $ render-control! start-control-loop! clear-control-loop!
+          |bottom-tip :default hud!
+          |./calcit.build-errors :default build-errors
+          app.config :refer $ dev?
+          quatrefoil.dsl.object3d-dom :refer $ set-perspective-camera!
+          js-ffi.browser :refer $ viewport-width viewport-height query-selector
+          app.updater :refer $ updater
+          |@quatrefoil/utils :refer $ inject_tree_methods
     'app.updater $ %{} 'FileEntry
       :defs $ {}
         'Store $ %{} 'CodeEntry
           :doc "|The template's store owns one extensible Quatrefoil state tree."
           :code $ quote $ defstruct Store (:states quatrefoil.schema/StateMap)
-          :examples $ []
           :schema $ quote StructDef
         'update-store-states $ %{} 'CodeEntry
           :doc "|Adapt the Quatrefoil state pair to the template's Store."
@@ -159,9 +146,8 @@
                       {}
                   (:none) ({})
               assoc store :states next-states
-          :examples $ []
           :schema $ quote $ Fn Store (JsNullish quatrefoil.schema/StateValue) (-> Store) (:features :js-ffi)
-        'updater $ %{} 'CodeEntry (:doc |)
+        'updater $ %{} 'CodeEntry
           :code $ quote $ defn updater (store op payload)
             match op
               (Tag tag)
@@ -172,8 +158,7 @@
                     pair $ assert-type ([] cursor-val payload)
                       List $ JsNullish quatrefoil.schema/StateValue
                   update-store-states store pair
-          :examples $ []
           :schema $ quote $ Fn Store quatrefoil.schema/DispatchTarget (JsNullish quatrefoil.schema/StateValue) (-> Store) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.updater
-          :require $ quatrefoil.cursor :refer $ update-states
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.updater $ :require
+          quatrefoil.cursor :refer $ update-states
