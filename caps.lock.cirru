@@ -1,12 +1,12 @@
 
 {} (:schema-version |1)
   :modules $ {}
-    |Quatrefoil-GL/quatrefoil $ {} (:commit |b015d41f70d832dc89d9fa9433eaecdfd68e3314)
+    |Quatrefoil-GL/quatrefoil $ {} (:commit |f89397a6d7fb1e13ee50f0534670164fcaae927a)
       :ref-kind :tag
-      :reference |0.3.26
+      :reference |0.4.1
       :repository |Quatrefoil-GL/quatrefoil
       :dependencies $ {} (|Triadica/touch-control |0.0.67)
-        |calcit-lang/js-ffi |0.2.52
+        |calcit-lang/js-ffi |0.2.55
         |calcit-lang/quaternion |0.2.48
         |mvc-works/pointed-prompt |0.0.55
     |Triadica/touch-control $ {} (:commit |09af275bb2e578bd1fadbbddb4543b2445af6a9f)
@@ -14,9 +14,9 @@
       :reference |0.0.67
       :repository |Triadica/touch-control
       :dependencies $ {} $ |calcit-lang/js-ffi |0.2.52
-    |calcit-lang/js-ffi $ {} (:commit |1923a2f853579ddaeb87caa48cbf71a2c8406b3f)
+    |calcit-lang/js-ffi $ {} (:commit |7110f127b8963db5b91c31ff7cf9e1e96ef5dcc8)
       :ref-kind :tag
-      :reference |0.2.55
+      :reference |0.2.58
       :repository |calcit-lang/js-ffi
       :dependencies $ {}
     |calcit-lang/quaternion $ {} (:commit |225ed225a5666f9efa4371d5e04a3163aba5fa59)

@@ -3,8 +3,8 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :modules $ [] |touch-control/ |pointed-prompt/ |quatrefoil/ |quaternion/ |js-ffi/
+    {} (:init-fn 'app.main/main!) (:reload-fn 'app.main/reload!) (:target :browser)
+      :modules $ [] |touch-control/
   :files $ {}
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
@@ -24,12 +24,12 @@
                 :position $ [] -40 0 0
                 :material $ {} (:kind :mesh-lambert) (:color 0x808080) (:opacity 0.6)
                 :event $ {} $ :click
-                  quatrefoil.schema/EventHandler :click $ fn (_event d!) (d! :demo nil)
+                  quatrefoil.schema/EventHandler :click $ fn (_event d!) (d! :demo :click)
               sphere $ {} (:radius 8)
                 :position $ [] 10 0 0
                 :material $ {} (:kind :mesh-lambert) (:opacity 0.6) (:color 0x9050c0)
                 :event $ {} $ :click
-                  quatrefoil.schema/EventHandler :click $ fn (_event d!) (d! :canvas nil)
+                  quatrefoil.schema/EventHandler :click $ fn (_event d!) (d! :canvas :click)
               group ({})
                 text $ {} (:text |Quatrefoil) (:size 4) (:depth 2)
                   :position $ [] -30 0 20
@@ -38,7 +38,7 @@
                 :position $ [] -10 20 0
                 :material $ {} (:kind :mesh-basic) (:color 0xffff55) (:opacity 0.8) (:transparent true)
                 :event $ {} $ :click
-                  quatrefoil.schema/EventHandler :click $ fn (_event d!) (d! :canvas nil)
+                  quatrefoil.schema/EventHandler :click $ fn (_event d!) (d! :canvas :click)
               point-light $ {} (:color 0xffff55) (:intensity 10) (:distance 200)
                 :position $ [] -10 20 0
           :schema $ quote $ Fn (-> quatrefoil.schema/Component) (:features :io :js-ffi :state)
